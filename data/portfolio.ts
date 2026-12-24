@@ -47,55 +47,47 @@ export interface Skill {
   category: LocalizedText;
 }
 
+export interface Framework {
+  id: number;
+  name: string;
+  /** Categoría para agrupar: "Web Frontend", "Backend & ORM", "Móvil", "Estilos & UI", etc. */
+  category: LocalizedText;
+}
+
 /* ─── Proyectos ─── */
 export const projects: Project[] = [
   {
     id: 1,
     title: {
-      es: "Beta Super Mario Bros",
-      en: "Super Mario Bros Beta",
+      es: "Fashion Store — SaaS E-Commerce Omnicanal",
+      en: "Fashion Store — Omnichannel SaaS E-Commerce",
     },
     short_description: {
-      es: "Mini Juego creado y diseñado en Tiled y programado en C# con Visual Studio.",
-      en: "Mini game created and designed in Tiled and programmed in C# using Visual Studio.",
+      es: "Plataforma SaaS omnicanal de comercio electrónico para moda con gestión multisucursal, POS presencial, recomendaciones con IA, visor 3D, operación offline y app móvil con vestidor en Realidad Aumentada.",
+      en: "Omnichannel SaaS fashion e-commerce platform featuring multi-branch management, in-store POS, AI recommendations, interactive 3D viewer, offline-first operation, and a mobile AR virtual fitting room app.",
     },
-    tech_stack: ["C#", ".NET", "Tiled"],
-    project_url: null,
-    github_url: "https://github.com/DrAlastor",
+    tech_stack: ["React", "NestJS", "TypeScript", "React Native", "PostgreSQL", "Docker"],
+    project_url: "https://www.fashion-store.website",
+    github_url: "https://github.com/DrAlastor/ecommerce-web.git",
     image_url: null,
   },
   {
     id: 2,
     title: {
-      es: "Modelado Matemático para la Seguridad Estructural Frente a los Sismos Utilizando Ecuaciones Diferenciales.",
-      en: "Mathematical Modeling for Earthquake Structural Safety Using Differential Equations",
+      es: "NexoERP — SaaS ERP Comercial y Contable",
+      en: "NexoERP — Commercial & Accounting SaaS ERP",
     },
     short_description: {
-      es: "Simulación visual de ondas sísmicas en un plano 2D con parámetros configurables y representación gráfica en tiempo real.",
-      en: "Visual simulation of seismic waves in a 2D plane with configurable parameters and real-time visual representation.",
+      es: "Sistema ERP SaaS multi-inquilino para gestión comercial, inventario, facturación y contabilidad automatizada en tiempo real, complementado con servicio ML y app móvil Flutter para preventa en ruta.",
+      en: "Multi-tenant SaaS ERP for commercial management, inventory, billing, and real-time automated accounting, complemented by an ML service and a Flutter mobile app for field pre-sales.",
     },
-    tech_stack: ["Python", "NumPy", "Matplotlib"],
-    project_url: null,
-    github_url: "https://github.com/DrAlastor",
+    tech_stack: ["Angular", "Spring Boot", "Java", "Flutter", "PostgreSQL", "AWS"],
+    project_url: "https://www.erp-contable-comercial.online",
+    github_url: "https://github.com/DrAlastor/erp-web.git",
     image_url: null,
   },
   {
     id: 3,
-    title: {
-      es: "Sistema de Gestión para la Cafetería Grano Urbano",
-      en: "Management System for Grano Urbano Coffee Shop",
-    },
-    short_description: {
-      es: "Sistema de gestión integral para el control de ventas, inventarios y pedidos de la cafetería.",
-      en: "Comprehensive management system for inventory control, sales, and order processing for the coffee shop.",
-    },
-    tech_stack: ["Java", "NetBeans", "Listas"],
-    project_url: null,
-    github_url: "https://github.com/DrAlastor",
-    image_url: null,
-  },
-  {
-    id: 4,
     title: {
       es: "Sistema de Información para taller de Motos",
       en: "Motorcycle Workshop Information System",
@@ -107,6 +99,21 @@ export const projects: Project[] = [
     tech_stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     project_url: "https://proyecto-taller-moto.vercel.app/",
     github_url: "https://github.com/Livio763/Proyecto_taller_moto.git",
+    image_url: null,
+  },
+  {
+    id: 4,
+    title: {
+      es: "Web para el producto YAKU",
+      en: "Website for YAKU Product",
+    },
+    short_description: {
+      es: "Sitio web promocional e interactivo para la presentación y comercialización del producto YAKU.",
+      en: "Promotional and interactive website for showcasing and marketing the YAKU product.",
+    },
+    tech_stack: ["Next.js", "TypeScript", "CSS"],
+    project_url: "https://yaku-probiotico.vercel.app/",
+    github_url: "https://github.com/DrAlastor/project-nutrition.git",
     image_url: null,
   },
   {
@@ -122,21 +129,6 @@ export const projects: Project[] = [
     tech_stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     project_url: "https://ficct-admision-app.onrender.com/",
     github_url: "https://github.com/DrAlastor/ficct-admision.git",
-    image_url: null,
-  },
-  {
-    id: 6,
-    title: {
-      es: "Web para el producto YAKU",
-      en: "Website for YAKU Product",
-    },
-    short_description: {
-      es: "Sitio web promocional e interactivo para la presentación y comercialización del producto YAKU.",
-      en: "Promotional and interactive website for showcasing and marketing the YAKU product.",
-    },
-    tech_stack: ["Next.js", "TypeScript", "CSS"],
-    project_url: "https://yaku-probiotico.vercel.app/",
-    github_url: "https://github.com/DrAlastor/project-nutrition.git",
     image_url: null,
   },
 ];
@@ -157,7 +149,7 @@ export const academicExperiences: AcademicExperience[] = [
       es: "Carrera en curso de Ingeniería Informática en la Facultad de Ingeniería en Ciencias de la Computación y Telecomunicaciones (FICCT).",
       en: "Ongoing Computer Engineering degree at the Faculty of Computer Science and Telecommunications Engineering (FICCT).",
     },
-    start_date: "2022-01-01",
+    start_date: "2023-03-01",
     end_date: null,
     has_certificate: false,
   },
@@ -233,6 +225,65 @@ export const academicExperiences: AcademicExperience[] = [
     end_date: "2025-07-11",
     has_certificate: true,
   },
+  {
+    id: 6,
+    title: {
+      es: "Feria de Ciencias Facultativa — Estudiante Expositor",
+      en: "Faculty Science Fair — Student Exhibitor",
+    },
+    institution: {
+      es: "UAGRM — FICCT — Instituto de Investigación (IICCT)",
+      en: "UAGRM — FICCT — Research Institute (IICCT)",
+    },
+    description: {
+      es: "Expositor de Proyecto de Investigación Académica Formativa. Proyecto: Sistema de Información para taller de Motos — Control de inventario, servicios de mantenimiento y gestión de clientes.",
+      en: "Academic Research Project Exhibitor. Project: Motorcycle Workshop Information System — Inventory control, maintenance services, and customer management.",
+    },
+    start_date: "2026-07-01",
+    end_date: "2026-07-03",
+    has_certificate: true,
+  },
+  {
+    id: 7,
+    title: {
+      es: "Feria de Ciencias Facultativa — Estudiante Expositor",
+      en: "Faculty Science Fair — Student Exhibitor",
+    },
+    institution: {
+      es: "UAGRM — FICCT — Instituto de Investigación (IICCT)",
+      en: "UAGRM — FICCT — Research Institute (IICCT)",
+    },
+    description: {
+      es: "Expositor de Proyecto de Investigación Académica Formativa. Proyecto: Fashion Store — Plataforma SaaS Omnicanal de Comercio Electrónico, Gestión Multisucursal y App Móvil con Realidad Aumentada.",
+      en: "Academic Research Project Exhibitor. Project: Fashion Store — Omnichannel SaaS E-Commerce Platform, Multi-Branch Management & AR Mobile App.",
+    },
+    start_date: "2026-12-01",
+    end_date: "2026-12-03",
+    has_certificate: true,
+  },
+];
+
+/* ─── Frameworks Trabajados ─── */
+export const frameworks: Framework[] = [
+  // Web Frontend
+  { id: 1, name: "Next.js", category: { es: "Web Frontend", en: "Web Frontend" } },
+  { id: 2, name: "React", category: { es: "Web Frontend", en: "Web Frontend" } },
+  { id: 3, name: "Angular", category: { es: "Web Frontend", en: "Web Frontend" } },
+  { id: 4, name: "Vite", category: { es: "Web Frontend", en: "Web Frontend" } },
+
+  // Backend & ORM
+  { id: 5, name: "NestJS", category: { es: "Backend & ORM", en: "Backend & ORM" } },
+  { id: 6, name: "Spring Boot", category: { es: "Backend & ORM", en: "Backend & ORM" } },
+  { id: 7, name: "Prisma ORM", category: { es: "Backend & ORM", en: "Backend & ORM" } },
+  { id: 8, name: "Spring Data JPA", category: { es: "Backend & ORM", en: "Backend & ORM" } },
+
+  // Móvil
+  { id: 9, name: "React Native", category: { es: "Móvil (Fashion Store)", en: "Mobile (Fashion Store)" } },
+  { id: 10, name: "Flutter", category: { es: "Móvil (NexoERP)", en: "Mobile (NexoERP)" } },
+
+  // Estilos & 3D
+  { id: 11, name: "Tailwind CSS", category: { es: "Estilos & 3D", en: "Styles & 3D" } },
+  { id: 12, name: "Three.js", category: { es: "Estilos & 3D", en: "Styles & 3D" } },
 ];
 
 /* ─── Habilidades Técnicas ─── */
@@ -255,5 +306,5 @@ export const skills: Skill[] = [
   // Herramientas / Tools
   { id: 10, name: "Git", category: { es: "Herramientas", en: "Tools" } },
   { id: 11, name: "GitHub", category: { es: "Herramientas", en: "Tools" } },
-  { id: 12, name: "VS Code", category: { es: "Herramientas", en: "Tools" } },
+  { id: 12, name: "Antigravity IDE", category: { es: "Herramientas", en: "Tools" } },
 ];

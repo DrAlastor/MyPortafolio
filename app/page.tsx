@@ -16,6 +16,7 @@ import {
   projects,
   academicExperiences,
   skills,
+  frameworks,
   getText,
 } from "../data/portfolio";
 
@@ -24,6 +25,7 @@ const translations = {
   es: {
     navAbout: "Sobre Mí",
     navProjects: "Proyectos",
+    navFrameworks: "Frameworks",
     navExperience: "Formación",
     navContact: "Contacto",
     heroDescription:
@@ -38,6 +40,10 @@ const translations = {
     aboutTitle: "Sobre Mí",
     aboutText:
       "¡Hola! Soy Alessandro, un desarrollador **full-stack**. Estudiante de Ingeniería Informática apasionado por crear soluciones reales. Especializado en tecnologías modernas y diseño de **sistemas escalables**.",
+    frameworksTag: ".../Frameworks ...",
+    frameworksTitle: "Frameworks y Ecosistema",
+    frameworksSubtitle:
+      "Tecnologías aplicadas en el desarrollo web y móvil de mis proyectos (incluyendo las apps móviles de **Fashion Store** y **NexoERP**).",
     experienceTag: ".../Formación ...",
     experienceTitle: "Formación y Logros",
     certificateLabel: "Certificado",
@@ -51,6 +57,7 @@ const translations = {
   en: {
     navAbout: "About Me",
     navProjects: "Projects",
+    navFrameworks: "Frameworks",
     navExperience: "Education",
     navContact: "Contact",
     heroDescription:
@@ -65,6 +72,10 @@ const translations = {
     aboutTitle: "About Me",
     aboutText:
       "Hi! I'm Alessandro, a **full-stack** developer. Computer Engineering student passionate about creating real solutions. Specialized in modern technologies and **scalable systems** design.",
+    frameworksTag: ".../Frameworks ...",
+    frameworksTitle: "Frameworks & Ecosystem",
+    frameworksSubtitle:
+      "Technologies used across my web and mobile projects (including the **Fashion Store** and **NexoERP** mobile apps).",
     experienceTag: ".../Education ...",
     experienceTitle: "Education & Achievements",
     certificateLabel: "Certificate",
@@ -205,6 +216,17 @@ export default function Home() {
     {}
   );
 
+  // Group frameworks by localized category
+  const frameworksByCategory = frameworks.reduce(
+    (acc: Record<string, typeof frameworks>, fw) => {
+      const cat = getText(fw.category, lang);
+      if (!acc[cat]) acc[cat] = [];
+      acc[cat].push(fw);
+      return acc;
+    },
+    {}
+  );
+
   const socialLinks = [
     {
       icon: <FaGithub />,
@@ -231,6 +253,7 @@ export default function Home() {
   const navItems = [
     { label: t.navAbout, href: "#about" },
     { label: t.navProjects, href: "#projects" },
+    { label: t.navFrameworks, href: "#frameworks" },
     { label: t.navExperience, href: "#experience" },
     { label: t.navContact, href: "#contact" },
   ];
@@ -520,6 +543,53 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════
+          FRAMEWORKS SECTION
+          ═══════════════════════════════════════════ */}
+      <section className="section-wrapper" id="frameworks">
+        <div
+          className="circle-decoration circle-md"
+          style={{ top: "-80px", left: "-120px" }}
+        />
+
+        <AnimatedSection className="section-container">
+          <motion.p className="section-tag" variants={fadeUp} custom={0}>
+            {t.frameworksTag}
+          </motion.p>
+          <motion.h2 className="section-title" variants={fadeUp} custom={1}>
+            {t.frameworksTitle}
+          </motion.h2>
+          <motion.p className="about-text" variants={fadeUp} custom={2}>
+            {renderBold(t.frameworksSubtitle)}
+          </motion.p>
+
+          <motion.div
+            className="skills-container"
+            variants={staggerContainer}
+          >
+            {Object.entries(frameworksByCategory).map(
+              ([category, catFrameworks], i) => (
+                <motion.div
+                  key={category}
+                  className="skill-group"
+                  variants={fadeUp}
+                  custom={i + 3}
+                >
+                  <h4 className="skill-group-title">{category}</h4>
+                  <div className="skill-tags">
+                    {catFrameworks.map((fw) => (
+                      <span key={fw.id} className="skill-tag">
+                        {fw.name}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              )
+            )}
+          </motion.div>
+        </AnimatedSection>
+      </section>
+
+      {/* ═══════════════════════════════════════════
           EXPERIENCE / TIMELINE SECTION
           ═══════════════════════════════════════════ */}
       <section className="section-wrapper" id="experience">
@@ -556,6 +626,7 @@ export default function Home() {
                     const startStr = start.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", {
                       month: "short",
                       year: "numeric",
+                      timeZone: "UTC",
                     });
                     if (!exp.end_date) {
                       return `${startStr} - ${lang === "es" ? "Presente" : "Present"}`;
@@ -564,6 +635,7 @@ export default function Home() {
                     const endStr = end.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", {
                       month: "short",
                       year: "numeric",
+                      timeZone: "UTC",
                     });
                     return `${startStr} — ${endStr}`;
                   })()}
